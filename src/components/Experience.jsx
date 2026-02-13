@@ -1,6 +1,7 @@
 import { Environment, OrbitControls, useTexture } from "@react-three/drei";
-import { Professor } from "./Professor";
-import { Mada } from "./Mada";
+// import { Professor } from "./Professor";
+import { Professor } from "./Target";
+// import { Mada } from "./Mada";
 import { useThree } from "@react-three/fiber";
 
 export const Experience = () => {
