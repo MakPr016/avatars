@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "soundFile": "C:\\Users\\makpr\\Desktop\\react\\avatar\\public\\audios\\welcome.ogg",
+    "duration": 1.85
+  },
+  "mouthCues": [
+    { "start": 0.00, "end": 0.09, "value": "X" },
+    { "start": 0.09, "end": 0.54, "value": "B" },
+    { "start": 0.54, "end": 0.96, "value": "C" },
+    { "start": 0.96, "end": 1.03, "value": "B" },
+    { "start": 1.03, "end": 1.10, "value": "C" },
+    { "start": 1.10, "end": 1.18, "value": "A" },
+    { "start": 1.18, "end": 1.35, "value": "F" },
+    { "start": 1.35, "end": 1.42, "value": "B" },
+    { "start": 1.42, "end": 1.56, "value": "C" },
+    { "start": 1.56, "end": 1.63, "value": "B" },
+    { "start": 1.63, "end": 1.85, "value": "X" }
+  ]
+}

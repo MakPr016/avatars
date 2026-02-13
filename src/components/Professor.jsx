@@ -1,9 +1,38 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { useEffect, useMemo, useRef } from 'react'
 import { useGraph } from '@react-three/fiber'
 import { useAnimations, useFBX, useGLTF } from '@react-three/drei'
 import { SkeletonUtils } from 'three-stdlib'
+import { useControls } from 'leva'
 
 export function Professor(props) {
+
+  const { playAudio, script, currAnimation } = useControls({
+    playAudio: false,
+    script: {
+      value: "welcome",
+      options: ['welcome', 'linear', 'blackholes', 'pythoagoras']
+    },
+    currAnimation: {
+      value: "Idle",
+      options: ['Idle', 'Talk1', 'Talk2', 'Angry']
+    }
+  })
+
+  const audio = useMemo(() => new Audio(`/audios/${script}.mp3`), [script])
+
+  useEffect(() => {
+    if (playAudio) {
+      console.log(audio)
+      audio.play();
+    } else {
+      audio.pause();
+    }
+
+    return () => {
+      audio.pause();
+      audio.currentTime = 0;
+    }
+  }, [playAudio, audio])
 
   const { scene } = useGLTF('/avatars/professorK1.glb')
   const clone = React.useMemo(() => SkeletonUtils.clone(scene), [scene])
@@ -19,8 +48,6 @@ export function Professor(props) {
   talkAnimation2[0].name = "Talk2";
   angryAnimation[0].name = "Angry";
 
-  const [animation, setAnimation] = useState("Talk1");
-
   const group = useRef();
 
   const clips = useMemo(() => (
@@ -32,7 +59,7 @@ export function Professor(props) {
   useEffect(() => {
     if (!actions) return undefined
 
-    const nextAction = actions[animation]
+    const nextAction = actions[currAnimation]
     if (!nextAction) {
       const fallback = Object.values(actions)[0]
       if (fallback) {
@@ -44,7 +71,7 @@ export function Professor(props) {
 
     nextAction.reset().fadeIn(0.5).play()
     return () => nextAction.fadeOut(0.5)
-  }, [actions, animation])
+  }, [actions, currAnimation])
 
   return (
     <group {...props} dispose={null} ref={group}>
